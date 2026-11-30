@@ -4,7 +4,7 @@ title: Wickra Compile — a strategy spec into a standalone deployable
 titleTemplate: false
 
 hero:
-  name: "Wickra Compile"
+  name: "Wickra Compile "
   text: "Write once as data. Deploy anywhere."
   tagline: "Compile a strategy spec into a standalone deployable — a WASM module, a self-contained binary, or a no_std artifact for microcontrollers. The spec is data, not code — and the manifest is byte-identical across ten languages."
   image:
@@ -47,7 +47,7 @@ const installTabs = [
   { label: 'Python', lang: 'bash', code: 'pip install wickra-compile' },
   { label: 'Node',   lang: 'bash', code: 'npm install wickra-compile' },
   { label: 'Rust',   lang: 'bash', code: 'cargo add wickra-compile' },
-  { label: 'WASM',   lang: 'bash', code: 'npm install compile-wasm' },
+  { label: 'WASM',   lang: 'bash', code: 'npm install wickra-compile-wasm' },
   { label: 'C',      lang: 'bash', code: '# prebuilt header + library from GitHub releases:\n# github.com/wickra-lib/wickra-compile/releases' },
   { label: 'C#',     lang: 'bash', code: 'dotnet add package Wickra.Compile' },
   { label: 'Go',     lang: 'bash', code: 'go get github.com/wickra-lib/wickra-compile-go' },

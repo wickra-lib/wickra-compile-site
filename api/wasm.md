@@ -4,11 +4,11 @@ The WebAssembly build runs the same Rust core in the browser or any WASM runtime
 Construct a `Compiler` and drive it with `command(json) -> json`.
 
 ```bash
-npm install compile-wasm
+npm install wickra-compile-wasm
 ```
 
 ```javascript
-import init, { Compiler } from 'compile-wasm'
+import init, { Compiler } from 'wickra-compile-wasm'
 
 await init() // fetches and instantiates the .wasm module
 
@@ -26,5 +26,5 @@ The same spec yields a manifest byte-identical to the native build. See the
 
 ## More
 
-- [npmjs.com/package/compile-wasm](https://www.npmjs.com/package/compile-wasm)
+- [npmjs.com/package/wickra-compile-wasm](https://www.npmjs.com/package/wickra-compile-wasm)
 - [Source & examples](https://github.com/wickra-lib/wickra-compile/tree/main/bindings/wasm)
