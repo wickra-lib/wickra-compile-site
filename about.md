@@ -28,12 +28,13 @@ Write the spec anywhere, emit the same project everywhere.
 
 ## Open source
 
-Released under the **MIT OR Apache-2.0** license — permissive, OSI-approved, free
-for any use including commercial. Source, issues and releases on
-[GitHub](https://github.com/wickra-lib/wickra-compile).
+The compiler core, the CLI and all ten bindings live in one repository,
+[wickra-lib/wickra-compile](https://github.com/wickra-lib/wickra-compile), under
+[MIT](https://github.com/wickra-lib/wickra-compile/blob/main/LICENSE-MIT) or
+[Apache-2.0](https://github.com/wickra-lib/wickra-compile/blob/main/LICENSE-APACHE).
 
 ## Disclaimer
 
-Wickra Compile is a software library, **not** a trading system, and is provided
-**as-is with no warranty**. It generates project artifacts from a spec; it does not
-give financial advice. Use it at your own risk.
+Wickra Compile generates project artifacts from a spec; whether the strategy inside
+is any good is not something it checks. The
+[Wickra disclaimer](https://wickra.org/about#disclaimer) applies.

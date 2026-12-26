@@ -22,7 +22,7 @@ console.log(resp.manifest.project_hash)
 ```
 
 The same spec yields a manifest byte-identical to the native build. See the
-[live demo](/demo) for the Wickra core running in your browser.
+[live demo](https://live.wickra.org) for the Wickra core running in your browser.
 
 ## More
 

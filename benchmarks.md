@@ -1,15 +1,9 @@
 ---
 title: Benchmarks
-description: "Criterion micro-benchmarks for the codegen hot paths, in crates/compile-bench. Reproduce with."
+description: "Criterion micro-benchmarks for the codegen hot paths, in crates/compile-bench: spec hashing, project generation and the manifest, without the cargo build."
 ---
 
-# Benchmarks
-
-::: tip Looking for the indicator library's numbers?
-This page is about Wickra Compile. Wickra's own indicator benchmarks — the
-comparison against TA-Lib, talipp, pandas-ta and the other Rust TA crates —
-live at [wickra.org](https://wickra.org/benchmarks).
-:::
+# Wickra Compile benchmarks
 
 Criterion micro-benchmarks for the codegen hot paths, in `crates/compile-bench`.
 Reproduce with:
@@ -36,5 +30,3 @@ templating and hashing with no compilation. The optional `cargo build` step
 dominates end-to-end time by orders of magnitude and is deliberately **not**
 part of these microbenchmarks; it depends on the target toolchain and is
 measured separately.
-
-The numbers above are the ones in the repository's [`BENCHMARKS.md`](https://github.com/wickra-lib/wickra-compile/blob/main/BENCHMARKS.md), measured with the commands it names.

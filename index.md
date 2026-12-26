@@ -144,5 +144,5 @@ it generates embeds [`wickra-core`](https://github.com/wickra-lib/wickra), so a
 compiled strategy computes exactly the same indicator values a backtest or a live
 chart would.
 
-> Wickra Compile is a software library, not a trading system, and comes with no
-> warranty — use at your own risk.
+> The generated project runs the strategy you gave it, good or bad.
+> The [Wickra disclaimer](https://wickra.org/about#disclaimer) applies.
