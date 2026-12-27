@@ -31,7 +31,7 @@ const structuredData = {
       operatingSystem: 'Windows, macOS, Linux, WebAssembly',
       programmingLanguage: ['Rust', 'Python', 'JavaScript', 'WebAssembly', 'C', 'C++', 'C#', 'Go', 'Java', 'R'],
       description:
-        'Compile a strategy spec into a standalone deployable — a WASM module, a self-contained binary or a no_std artifact for microcontrollers, in ten languages.',
+        'Turn a strategy spec into a Rust project that is ready to build: WebAssembly, a native program or a no_std library, with the same manifest in ten languages.',
       license: 'https://github.com/wickra-lib/wickra-compile#license',
       publisher: { '@id': 'https://compile.wickra.org/#organization' },
     },
@@ -45,7 +45,7 @@ const SEO = productSite('https://compile.wickra.org', 'Wickra Compile')
 export default defineConfig({
   title: 'Wickra Compile',
   description:
-    'Compile a strategy spec into a standalone deployable — a WASM module, a self-contained binary or a no_std artifact for microcontrollers, in ten languages.',
+    'Turn a strategy spec into a Rust project that is ready to build: WebAssembly, a native program or a no_std library, with the same manifest in ten languages.',
   lang: 'en-US',
   cleanUrls: true,
 
@@ -70,10 +70,10 @@ export default defineConfig({
     ['meta', { property: 'og:image:type', content: 'image/jpeg' }],
     ['meta', { property: 'og:image:width', content: '1200' }],
     ['meta', { property: 'og:image:height', content: '630' }],
-    ['meta', { property: 'og:image:alt', content: 'Wickra Compile — Write once as data. Deploy anywhere.' }],
+    ['meta', { property: 'og:image:alt', content: 'Wickra Compile — a project around your strategy.' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
     ['meta', { name: 'twitter:image', content: 'https://compile.wickra.org/og-card.jpg' }],
-    ['meta', { name: 'twitter:image:alt', content: 'Wickra Compile — Write once as data. Deploy anywhere.' }],
+    ['meta', { name: 'twitter:image:alt', content: 'Wickra Compile — a project around your strategy.' }],
     ['script', { type: 'application/ld+json' }, JSON.stringify(structuredData)],
   ],
 

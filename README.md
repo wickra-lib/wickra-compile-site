@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://compile.wickra.org"><img src="https://raw.githubusercontent.com/wickra-lib/.github/main/profile/wickra-banner.svg?v=515-8" alt="Wickra Compile — compile a strategy spec into a standalone deployable — a WASM module, a self-contained binary, or a `no_std` artifact" width="100%"></a>
+  <a href="https://compile.wickra.org"><img src="https://raw.githubusercontent.com/wickra-lib/.github/main/profile/wickra-banner.svg?v=515-8" alt="Wickra Compile — turn a strategy spec into a ready-to-build Rust project" width="100%"></a>
 </p>
 
 [![Built on Wickra](https://raw.githubusercontent.com/wickra-lib/.github/main/profile/badges/wickra-compile-site/built-on.svg)](https://github.com/wickra-lib/wickra)
@@ -15,7 +15,7 @@ Built with [VitePress](https://vitepress.dev).
 The structure mirrors [webpage](https://github.com/wickra-lib/webpage)
 (wickra.org) and [wickra-docs](https://github.com/wickra-lib/wickra-docs)
 (docs.wickra.org): shared header, footer, theme, badge pipeline and workflows.
-**Wickra Compile** — compile a strategy spec into a standalone deployable — a WASM module, a self-contained binary, or a `no_std` artifact. The library itself is
+**Wickra Compile** — turn a strategy spec into a Rust project that is ready to build, for WebAssembly, as a native program or as a `no_std` library. The library itself is
 [`wickra-lib/wickra-compile`](https://github.com/wickra-lib/wickra-compile); its README carries the install line and a quick start for every language.
 
 ## Develop
