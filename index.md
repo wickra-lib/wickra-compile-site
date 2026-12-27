@@ -48,7 +48,7 @@ features:
 const installTabs = [
   { label: 'Python', lang: 'bash', code: 'pip install wickra-compile' },
   { label: 'Node',   lang: 'bash', code: 'npm install wickra-compile' },
-  { label: 'Rust',   lang: 'bash', code: 'cargo add wickra-compile' },
+  { label: 'Rust',   lang: 'bash', code: 'cargo add wickra-compile-core' },
   { label: 'WASM',   lang: 'bash', code: 'npm install wickra-compile-wasm' },
   { label: 'C',      lang: 'bash', code: '# prebuilt header + library from GitHub releases:\n# github.com/wickra-lib/wickra-compile/releases' },
   { label: 'C#',     lang: 'bash', code: 'dotnet add package Wickra.Compile' },

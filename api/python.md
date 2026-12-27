@@ -1,6 +1,6 @@
 # Python
 
-The Python package wraps the Rust core over the C ABI. Construct a `Compiler` and
+The Python package is a native extension over the Rust core. Construct a `Compiler` and
 drive it with `command(json) -> json`.
 
 ```bash
