@@ -4,13 +4,12 @@ The WebAssembly build runs the same Rust core in the browser or any WASM runtime
 Construct a `Compiler` and drive it with `command(json) -> json`.
 
 ```bash
-npm install wickra-compile-wasm
+npm install wickra-compile-wasm    # a build for bundlers, ready on import
+# without a bundler, from the repository: wasm-pack build bindings/wasm --target web
 ```
 
 ```javascript
-import init, { Compiler } from 'wickra-compile-wasm'
-
-await init() // fetches and instantiates the .wasm module
+import { Compiler } from 'wickra-compile-wasm'
 
 const c = new Compiler()
 const spec = { strategy: { symbol: 'x', timeframe: '1h',
