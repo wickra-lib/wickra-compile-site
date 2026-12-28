@@ -1,15 +1,17 @@
 ---
 layout: home
-title: Wickra Compile — a strategy spec into a standalone deployable
+title: Wickra Compile — a strategy spec into a Rust project
 titleTemplate: false
 
 hero:
-  name: "Wickra Compile"
-  text: "Write once as data. Deploy anywhere."
-  tagline: "Compile a strategy spec into a standalone deployable — a WASM module, a self-contained binary, or a no_std artifact for microcontrollers. The spec is data, not code — and the manifest is byte-identical across ten languages."
+  name: "Wickra Compile "
+  text: "Your strategy as data, a project around it."
+  tagline: "Turn a strategy spec into a Rust project that is ready to build: for WebAssembly, as a native program, or as a no_std library. The validated spec is built in and handed back; running it is not built in yet. The manifest is byte-identical across ten languages."
   image:
     src: /wickra-mark.svg
     alt: Wickra Compile
+    width: 320
+    height: 320
   actions:
     - theme: brand
       text: View on GitHub
@@ -23,17 +25,17 @@ hero:
 
 features:
   - icon: 📦
-    title: Strategy in, deployable out
-    details: You write your strategy as a CompileSpec — the same StrategySpec wickra-backtest runs — and the compiler generates a standalone Rust project that embeds it verbatim and calls the Wickra engine. No interpreter, no runtime spec parsing.
+    title: Strategy in, project out
+    details: You put your strategy into a CompileSpec — the same StrategySpec wickra-backtest runs — and get a small Rust project of its own with the spec inside, ready for cargo.
   - icon: 🎯
     title: Three targets
-    details: "Emit a WASM module, a self-contained native binary, or a no_std artifact for a microcontroller from an allow-listed MCU set — one spec, whichever target you name."
+    details: "A WASM module, a native program, or a static no_std library for a microcontroller from an allow-listed MCU set — one spec, whichever target you name."
   - icon: 🔒
     title: A reproducible manifest
     details: "The generated manifest — the list of files with their hashes plus the canonical spec hash (project_hash) — is byte-identical across all ten language bindings and reproducible across runs."
   - icon: 📈
-    title: The Wickra engine, embedded
-    details: "The generated project calls the same core that powers a backtest, so a compiled strategy sees exactly the same numbers over the 495 indicators the backtest registry resolves."
+    title: Checked before it is written
+    details: "A strategy that wickra-backtest could not read is refused, and so is a crate name or a microcontroller outside the allowed set. The spec goes in as data and never becomes code."
   - icon: 🌐
     title: Ten languages, one manifest
     details: "The compiler is a JSON-over-C-ABI data API (Compiler::command_json) in Rust, Python, Node.js, WASM, C, C++, C#, Go, Java and R. A developer in any language emits the same project."
@@ -46,8 +48,8 @@ features:
 const installTabs = [
   { label: 'Python', lang: 'bash', code: 'pip install wickra-compile' },
   { label: 'Node',   lang: 'bash', code: 'npm install wickra-compile' },
-  { label: 'Rust',   lang: 'bash', code: 'cargo add wickra-compile' },
-  { label: 'WASM',   lang: 'bash', code: 'npm install compile-wasm' },
+  { label: 'Rust',   lang: 'bash', code: 'cargo add wickra-compile-core' },
+  { label: 'WASM',   lang: 'bash', code: 'npm install wickra-compile-wasm' },
   { label: 'C',      lang: 'bash', code: '# prebuilt header + library from GitHub releases:\n# github.com/wickra-lib/wickra-compile/releases' },
   { label: 'C#',     lang: 'bash', code: 'dotnet add package Wickra.Compile' },
   { label: 'Go',     lang: 'bash', code: 'go get github.com/wickra-lib/wickra-compile-go' },
@@ -137,10 +139,11 @@ produces the byte-identical manifest in every binding.
 
 ## Built on the Wickra core
 
-Wickra Compile is part of the [Wickra](https://wickra.org) ecosystem. The project
-it generates embeds [`wickra-core`](https://github.com/wickra-lib/wickra), so a
-compiled strategy computes exactly the same indicator values a backtest or a live
-chart would.
+Wickra Compile is part of the [Wickra](https://wickra.org) ecosystem. It reads the spec
+with the types of [Wickra Backtest](https://backtest.wickra.org), which runs the same
+spec over history with any of the 495 indicators in its registry. The generated project does not run it yet: it hands the spec back,
+and [what each target offers](https://github.com/wickra-lib/wickra-compile/blob/main/docs/TEMPLATES.md)
+is listed in the repository.
 
-> Wickra Compile is a software library, not a trading system, and comes with no
-> warranty — use at your own risk.
+> Whether the strategy in a project is any good is not something the compiler checks.
+> The [Wickra disclaimer](https://wickra.org/about#disclaimer) applies.

@@ -1,39 +1,46 @@
 # About Wickra Compile
 
-Wickra Compile turns a strategy spec into a standalone deployable — a WASM module,
-a self-contained binary, or a `no_std` artifact for microcontrollers. A compile is
-a JSON document — **data, not code** — so the manifest it produces is byte-for-byte
-identical in every one of ten languages and reproducible across runs.
+Wickra Compile turns a strategy spec into a Rust project that is ready to build: for
+WebAssembly, as a native program, or as a `no_std` library for a microcontroller. A
+compile is a JSON document — **data, not code** — so the manifest it produces is
+byte-for-byte identical in every one of ten languages and reproducible across runs.
 
 ## What makes it different
 
-- **Strategy in, deployable out.** You write your strategy as a `CompileSpec` — the
-  same `StrategySpec` `wickra-backtest` runs — and the compiler generates a
-  standalone Rust project that embeds it verbatim and calls the Wickra engine. No
-  interpreter, no runtime spec parsing.
-- **Three targets.** A WASM module, a self-contained native binary, or a `no_std`
-  artifact for an allow-listed microcontroller — one spec, whichever target you name.
+- **Strategy in, project out.** You put your strategy into a `CompileSpec` — the same
+  `StrategySpec` `wickra-backtest` runs — and the compiler checks it and generates a
+  Rust project with the spec inside.
+- **Three targets.** A WASM module, a native program, or a static `no_std` library for
+  an allow-listed microcontroller — one spec, whichever target you name.
 - **A reproducible manifest.** The list of generated files with their hashes plus the
   canonical spec hash (`project_hash`) is byte-identical across all ten bindings.
-- **The Wickra engine, embedded.** The generated project calls the same core that
-  powers a backtest, so a compiled strategy sees exactly the same numbers.
+- **Checked against the backtester.** A spec that `wickra-backtest` could not read is
+  refused before a file is written.
+
+## What a generated project does today
+
+It hands the spec back: the WASM module through two functions, the program by printing
+it, the library through a function that returns it. It takes no prices and gives no
+signals. Running the strategy inside the project is the next step on the
+[roadmap](https://github.com/wickra-lib/wickra-compile/blob/main/ROADMAP.md); until
+then, [Wickra Backtest](https://backtest.wickra.org) runs the same spec.
 
 ## Why it exists
 
-Deploying a strategy usually means rewriting it in whatever language the target
-runtime speaks. Wickra Compile makes the strategy **data** and generates the
-deployable **once**, from a spec, exposing the compiler as a JSON-over-C-ABI data
-API to Rust, Python, Node.js, WASM and — over a C ABI — C, C++, C#, Go, Java and R.
-Write the spec anywhere, emit the same project everywhere.
+Taking a strategy to another runtime usually means rewriting it in the language that
+runtime speaks. Wickra Compile keeps the strategy **data** and generates the project
+around it, exposing the compiler as a JSON-over-C-ABI data API to Rust, Python,
+Node.js, WASM and — over a C ABI — C, C++, C#, Go, Java and R. Write the spec
+anywhere, emit the same project everywhere.
 
 ## Open source
 
-Released under the **MIT OR Apache-2.0** license — permissive, OSI-approved, free
-for any use including commercial. Source, issues and releases on
-[GitHub](https://github.com/wickra-lib/wickra-compile).
+The compiler core, the CLI and all ten bindings live in one repository,
+[wickra-lib/wickra-compile](https://github.com/wickra-lib/wickra-compile), under
+[MIT](https://github.com/wickra-lib/wickra-compile/blob/main/LICENSE-MIT) or
+[Apache-2.0](https://github.com/wickra-lib/wickra-compile/blob/main/LICENSE-APACHE).
 
 ## Disclaimer
 
-Wickra Compile is a software library, **not** a trading system, and is provided
-**as-is with no warranty**. It generates project artifacts from a spec; it does not
-give financial advice. Use it at your own risk.
+Wickra Compile generates projects from a spec and does not judge the strategy in it. The
+[Wickra disclaimer](https://wickra.org/about#disclaimer) applies.

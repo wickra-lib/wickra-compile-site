@@ -1,6 +1,7 @@
 # Java
 
-The Java binding links the C ABI via a small JNI shim. Construct a `Compiler` and
+The Java binding calls the C ABI through the Foreign Function & Memory API, so it
+needs JDK 22 or later. Construct a `Compiler` and
 drive it with `command(json) -> json`.
 
 ```xml

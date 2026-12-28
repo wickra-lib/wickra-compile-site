@@ -1,7 +1,7 @@
 {
   "name": "Wickra Compile",
   "short_name": "Wickra Compile",
-  "description": "Compile a strategy spec into a standalone deployable — a WASM module, a self-contained binary, or a `no_std` artifact.",
+  "description": "Turn a strategy spec into a ready-to-build Rust project: WebAssembly, a native program or a no_std library.",
   "icons": [
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }

@@ -22,6 +22,10 @@ exclude = [
   'wickra\.org/\$(\{|%7B)path',
   'crates\.io/crates/',
   'www\.npmjs\.com/package/',
+  # r-universe's HTML pages sit behind a Cloudflare challenge that answers
+  # 403 to every non-browser client; live in a browser, and the package
+  # state is read from r-universe's API, which is not challenged.
+  'wickra-lib\.r-universe\.dev',
   # Still hidden: https://pkg.go.dev/github.com/wickra-lib/wickra-compile-go answers 404. Remove when it answers.
   'pkg\.go\.dev/github\.com/wickra-lib/wickra-compile-go',
 ]

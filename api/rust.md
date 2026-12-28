@@ -4,16 +4,19 @@ The native crate. Compile a `CompileSpec` with `compile`, or drive a `Compiler`
 handle with the JSON command protocol every other binding uses.
 
 ```bash
-cargo add wickra-compile
+cargo add wickra-compile-core
 ```
 
 ```rust
-use compile_core::{compile, CompileSpec};
+use std::path::Path;
+use wickra_compile_core::{compile, CompileSpec};
 
+// SPEC: the CompileSpec JSON of the home page. The project is generated and built with
+// cargo; `generate(&spec)` stops before the build, as `dry_run` does.
 let spec = CompileSpec::from_json(SPEC).expect("valid spec");
-let generated = compile(&spec).expect("compile");
+let artifact = compile(&spec, Path::new("_out")).expect("compile");
 
-println!("{}", generated.manifest.project_hash);
+println!("{}", artifact.manifest.project_hash);
 ```
 
 ## More
